@@ -1,0 +1,180 @@
+/**
+ * Copyright 2024 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+.audio-visualizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+  transition: all 0.3s ease;
+
+  &.active {
+    color: var(--accent-blue-active);
+  }
+
+  // Bars variant
+  &.bars {
+    .visualizer-bars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 60px;
+      padding: 20px;
+
+      .visualizer-bar {
+        width: 4px;
+        height: 20px;
+        background: currentColor;
+        border-radius: 2px;
+        animation: simplePulse 1.2s ease-in-out infinite;
+        
+        &:nth-child(2) { animation-delay: 0.1s; }
+        &:nth-child(3) { animation-delay: 0.2s; }
+        &:nth-child(4) { animation-delay: 0.1s; }
+        &:nth-child(5) { animation-delay: 0s; }
+      }
+    }
+  }
+
+  // Wave variant
+  &.wave {
+    .visualizer-wave {
+      padding: 20px;
+      
+      .wave-path {
+        transition: all 0.2s ease;
+        animation: waveFlow 3s ease-in-out infinite;
+      }
+    }
+  }
+
+  // Circle variant  
+  &.circle {
+    .visualizer-circle {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .circle-ring {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        transition: all 0.2s ease;
+        animation: circleRotate 4s linear infinite;
+      }
+
+      .circle-inner {
+        width: 60px;
+        height: 60px;
+        background: radial-gradient(
+          circle,
+          currentColor 0%,
+          var(--accent-blue-active) 50%,
+          transparent 100%
+        );
+        border-radius: 50%;
+        transition: all 0.2s ease;
+        animation: circlePulse 2s ease-in-out infinite;
+      }
+    }
+  }
+
+  // Pulse variant
+  &.pulse {
+    .visualizer-pulse {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .pulse-ring {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        animation: pulseExpand 2s ease-out infinite;
+      }
+    }
+  }
+
+  // Inactive state
+  &:not(.active) {
+    opacity: 0.3;
+    
+    .visualizer-bar {
+      animation-play-state: paused;
+    }
+  }
+}
+
+// Simple pulse animation
+@keyframes simplePulse {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .audio-visualizer {
+    &.bars .visualizer-bars {
+      height: 80px;
+      padding: 10px;
+      gap: 2px;
+      
+      .visualizer-bar {
+        width: 4px;
+      }
+    }
+
+    &.circle .visualizer-circle {
+      width: 80px;
+      height: 80px;
+      
+      .circle-ring {
+        width: 70px;
+        height: 70px;
+      }
+      
+      .circle-inner {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    &.pulse .visualizer-pulse {
+      width: 70px;
+      height: 70px;
+      
+      .pulse-ring {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  }
+}
